@@ -22,6 +22,10 @@ class ResultComparerOptimization(ResultComparer):
         except:
             result.fail_with('No objective Value')
 
+        # 'compare: objective' asserts a known optimum: the parameters reaching it may legitimately differ
+        if kwargs.get('compare') == 'objective':
+            return result
+
         result.explicit_fail = result.explicit_fail or self.compare_df_unsorted(
             expected.data_frames[0],
             other.data_frames[0],

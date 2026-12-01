@@ -1,0 +1,87 @@
+Optimization Task
+
+Problem Description:
+Subtask: 
+Time-Course Task
+
+Problem Description:
+    AutomaticStepSize: 0
+    StepNumber: 1
+    StepSize: 1
+    Duration: 1
+    TimeSeriesRequested: 1
+    OutputStartTime: 0
+    Output Event: 0
+    Start in Steady State: 0
+    Use Values: 0
+    Values: 
+    Continue on Simultaneous Events: 0
+
+Method: Deterministic (LSODA)
+    Integrate Reduced Model: 0
+    Relative Tolerance: 1e-06
+    Absolute Tolerance: 1e-12
+    Max Internal Steps: 10000
+    Max Internal Step Size: 0
+
+
+Objective Function:
+    Values[Schaffer F7(10) function].InitialValue
+
+List of Optimization Items:
+    -100 <= Values[x1].InitialValue <= 100; Start Value = 0.5
+    -100 <= Values[x2].InitialValue <= 100; Start Value = 0.5
+    -100 <= Values[x3].InitialValue <= 100; Start Value = 0.5
+    -100 <= Values[x4].InitialValue <= 100; Start Value = 0.5
+    -100 <= Values[x5].InitialValue <= 100; Start Value = 0.5
+    -100 <= Values[x6].InitialValue <= 100; Start Value = 0.5
+    -100 <= Values[x7].InitialValue <= 100; Start Value = 0.5
+    -100 <= Values[x8].InitialValue <= 100; Start Value = 0.5
+    -100 <= Values[x9].InitialValue <= 100; Start Value = 0.5
+    -100 <= Values[x10].InitialValue <= 100; Start Value = 0.5
+
+List of Constraint Items:
+
+Method: Levenberg - Marquardt
+    Log Verbosity: 0
+    Iteration Limit: 2000
+    Tolerance: 1e-06
+    Modulation: 0.001
+    Stop after # stalled iterations: 0
+    Initial Lambda: 1
+    Lambda Decrease: 2
+    Lambda Increase: 4
+
+[Function Evaluations]	[Best Value]	[Best Parameters]
+1	1.03001	(	0.5	0.5	0.5	0.5	0.5	0.5	0.5	0.5	0.5	0.5	)
+123	0.761979	(	0.518428	0.5178	0.517989	0.517933	0.517948	0.517948	0.517933	0.517989	0.5178	0.518428	)
+245	0.743499	(	0.523216	0.522787	0.523034	0.522917	0.522962	0.522962	0.522917	0.523034	0.522787	0.523216	)
+367	0.742616	(	0.524229	0.523941	0.52416	0.524024	0.524087	0.524087	0.524024	0.52416	0.523941	0.524229	)
+489	0.74259	(	0.524297	0.524119	0.524269	0.524164	0.524218	0.524218	0.524164	0.524269	0.524119	0.524297	)
+611	0.742589	(	0.524257	0.52417	0.524246	0.52419	0.52422	0.52422	0.52419	0.524246	0.52417	0.524257	)
+733	0.742589	(	0.524228	0.524198	0.524224	0.524205	0.524215	0.524215	0.524205	0.524224	0.524198	0.524228	)
+855	0.742589	(	0.524216	0.524209	0.524215	0.524211	0.524213	0.524213	0.524211	0.524215	0.524209	0.524216	)
+977	0.742589	(	0.524213	0.524212	0.524213	0.524212	0.524212	0.524212	0.524212	0.524213	0.524212	0.524213	)
+1099	0.742589	(	0.524212	0.524212	0.524212	0.524212	0.524212	0.524212	0.524212	0.524212	0.524212	0.524212	)
+
+Optimization Result:
+
+    Objective Function Value:	0.742581
+    Function Evaluations:	1355
+    CPU Time [s]:	0.000
+    Wall Time [s]:	0.006
+    Evaluations/Second [1/s]:	225833
+    SpeedUp:	0
+
+    Values[x1].InitialValue: 0.524212
+    Values[x2].InitialValue: 0.524212
+    Values[x3].InitialValue: 0.524212
+    Values[x4].InitialValue: 0.524212
+    Values[x5].InitialValue: 0.524212
+    Values[x6].InitialValue: 0.524212
+    Values[x7].InitialValue: 0.524212
+    Values[x8].InitialValue: 0.524212
+    Values[x9].InitialValue: 0.524212
+    Values[x10].InitialValue: 0.524212
+
+

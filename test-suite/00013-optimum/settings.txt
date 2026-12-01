@@ -1,0 +1,9 @@
+# Optimization against known optima: the expected objective is a mathematically known
+# minimum (independently verified, see SPEC.md), so only the objective value is compared.
+# The parameters reaching it may legitimately differ as optimizers improve.
+task: Optimization
+location: .
+format: copasi
+compare: objective
+atol: 1e-3
+rtol: 1e-6

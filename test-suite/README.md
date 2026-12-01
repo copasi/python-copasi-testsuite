@@ -51,6 +51,8 @@ rtol: 1e-5
 ```
 
 
+* `compare`: optional comparison mode. Currently supported: `objective` (Optimization tasks only), which compares just the objective function value against the expected report and ignores the parameter values. Use it when the expected value is a known optimum, so that tests stay valid when optimizers improve, or when several parameter sets reach the same optimum.
+
 * `result_file`: by default, the expected files are assumed to be in the form: `report-{test id}-{model name}.txt`, so for example `report-00007-BIOMD0000000002.txt`. If this naming scheme does not seem convenient, the `result_file` option allows to overwrite what the filename would be.
 
 * `method`: if specified a particular method will be applied to the task.

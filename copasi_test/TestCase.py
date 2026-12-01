@@ -419,7 +419,11 @@ class TestCase:
         comp.case_id = self.id + ":" + base_name
         atol = kwargs.get('atol', self.settings['atol'])
         rtol = kwargs.get('rtol', self.settings['rtol'])
-        compare_result = comp.compare(expected, other, atol=atol, rtol=rtol)
+        compare_args = {'atol': atol, 'rtol': rtol}
+        if 'compare' in self.settings:
+            # comparison mode, e.g. 'objective' for optimization tests against a known optimum
+            compare_args['compare'] = self.settings['compare'].lower()
+        compare_result = comp.compare(expected, other, **compare_args)
         run_result = compare_result.get_run_result()
 
         # or return failure
