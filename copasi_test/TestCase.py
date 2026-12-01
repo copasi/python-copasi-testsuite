@@ -346,9 +346,10 @@ class TestCase:
             new_report = reports.createReportDefinition('Moieties', 'Link Matrix and Stoichiometry matrix')
             assert (isinstance(new_report, COPASI.CReportDefinition))
             new_report.setIsTable(False)
-            new_report.addFooterItem(dm.getModel().getObject(COPASI.CCommonName('Array=Link matrix(ann)')).getCN())
-            new_report.addFooterItem(COPASI.CCommonName('String=\n'))
-            new_report.addFooterItem(dm.getModel().getObject(COPASI.CCommonName('Array=Stoichiometry(ann)')).getCN())
+            # python-copasi >= 4.48 takes report items as plain std::string CNs
+            new_report.addFooterItem(dm.getModel().getObject(COPASI.CCommonName('Array=Link matrix(ann)')).getCN().getString())
+            new_report.addFooterItem('String=\n')
+            new_report.addFooterItem(dm.getModel().getObject(COPASI.CCommonName('Array=Stoichiometry(ann)')).getCN().getString())
             task.getReport().setReportDefinition(new_report)
 
         elif self.settings['task'] == TaskTypes.crossSection:
@@ -386,31 +387,31 @@ class TestCase:
     def compare_files(self, expected_file, report_file, **kwargs):
         # type: (str, str) -> RunResult
         if not os.path.isfile(expected_file):
-            logging.debug('expected result missing for test {0} looked for {1}'
+            logging.error('expected result missing for test {0} looked for {1}'
                           .format(self.id, expected_file))
             return RunResult.EXPECTED_FILE_MISSING
 
         if not os.path.isfile(report_file):
-            logging.debug('report result missing for test {0} looked for {1}'
+            logging.error('report result missing for test {0} looked for {1}'
                           .format(self.id, report_file))
             return RunResult.RESULT_FILE_MISSING
 
         expected = TestReport(expected_file, self.task_type)
         if not expected.is_valid():
-            logging.debug('expected result invalid for test {0}'
+            logging.error('expected result invalid for test {0}'
                           .format(self.id))
             return RunResult.EXPECTED_FILE_INVALID
 
         other = TestReport(report_file, self.task_type)
         if not other.is_valid():
-            logging.debug('report result invalid for test {0}'
+            logging.error('report result invalid for test {0}'
                           .format(self.id))
             return RunResult.RESULT_FILE_INVALID
 
         # do actual comparison here
         comp = TaskTypes.getComparer(self.task_type)
         if comp is None:
-            logging.debug('cannot compare result for test {0}'
+            logging.error('cannot compare result for test {0}'
                           .format(self.id))
             return RunResult.COMPARE_NOT_IMPLEMENTED
 

@@ -108,8 +108,10 @@ class TestRunner:
 
     def runTest(self, case, **kwargs):
         # type: (TestCase.TestCase,**kwargs) -> int
+        # returns the number of failed models (callers sum it), never a negative RunResult code
         if not case.isValid():
-            return RunResult.TEST_INVALID
+            logging.error('Test case {0} is invalid'.format(case.id))
+            return 1
 
         use_existing = kwargs.get('use_existing', False)
         write_result = kwargs.get('write_result', True)
@@ -171,7 +173,7 @@ class TestRunner:
                                                       self) != RunResult.PASS
                     continue
 
-                if isinstance(e, ValueError):
+                if isinstance(e, ValueError) and not isDebug:
                     logging.error('Failed to run model {0} of case {1}:\n{2}\n'.format(model_name, case.id, str(e)))
                 else:
                     if isDebug:
@@ -182,7 +184,9 @@ class TestRunner:
                             'Failed to run model {0} of case {1}:\n{2}'.format(model_name, case.id, err_msg.read()))
                     else:
                         logging.error('Failed to run model {0} of case {1}'.format(model_name, case.id))
-                return RunResult.EXCEPTION
+                # count the failure and keep going, so one crash does not hide the remaining models
+                result += 1
+                continue
 
         logging.debug("Test took {0} seconds".format(clock() - t0))
 

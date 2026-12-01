@@ -137,12 +137,13 @@ class ReportParser:
         type_indices = df.dtypes.index.to_list()
         types = df.dtypes
 
-        if types[type_indices[0]] == object:
+        # first column holds row labels; pandas >= 3 reads text as 'str' dtype, not object
+        if not pandas.api.types.is_numeric_dtype(types[type_indices[0]]):
             df = df.set_index(type_indices[0])
 
         for i in range(len(types)):
             current_type = types[type_indices[i]]
-            if current_type == numpy.int64:
+            if pandas.api.types.is_integer_dtype(current_type):
                 df[type_indices[i]] = df[type_indices[i]].astype(numpy.float64)
 
         self.data_frames.append(df)

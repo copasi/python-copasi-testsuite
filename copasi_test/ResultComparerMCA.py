@@ -10,7 +10,8 @@ class ResultComparerMCA(ResultComparerSteadyState):
 
     def compare(self, expected, other, **kwargs):
         result = CompareResult(self)
-        result.explicit_fail = result.explicit_fail or expected.status != other.status
+        if expected.status != other.status:
+            result.fail_with('Status different: {0} != {1}'.format(expected.status, other.status))
 
         df1 = expected.get_data('Unscaled elasticity matrix')
         df2 = other.get_data('Unscaled elasticity matrix')
