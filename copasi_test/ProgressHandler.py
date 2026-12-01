@@ -63,6 +63,10 @@ def setup_logging(progress_only=True, level=logging.INFO):
 
     logging.basicConfig(format='%(relativeCreated)-8d %(levelname)-7s - %(message)s', level=level, datefmt='%X')
 
+    # matplotlib (pulled in via basico) logs font-cache scans at INFO, e.g. "Failed to extract
+    # font properties from ...NotoColorEmoji.ttf"; only let its warnings and errors through
+    logging.getLogger('matplotlib').setLevel(logging.WARNING)
+
     if progress_only and os.getenv('COPASI_TEST_PRINT') is not None:
         progress_only = False
 
