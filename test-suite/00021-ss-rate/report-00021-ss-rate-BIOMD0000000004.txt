@@ -1,0 +1,79 @@
+A steady state with given resolution was found.
+
+Species	Concentration (mol/l)	Concentration Rate (mol/(l*s))	Particle Number	Particle Number Rate (1/s)	Transition Time (s)
+Cyclin	0.498979	-3.4824e-18	3.00492e+23	-2.09715e+06	19.9592
+Active CDC-2 Kinase	0.474244	-2.22874e-16	2.85596e+23	-1.34218e+08	0.319496
+Active Cyclin Protease	0.083249	-5.57184e-17	5.01337e+22	-3.35544e+07	0.176498
+Inactive CDC-2 Kinase	0.525756	2.22874e-16	3.16618e+23	1.34218e+08	0.3542
+Inactive Cyclin Protease	0.916751	5.57184e-17	5.5208e+23	3.35544e+07	1.94362
+
+Reaction	Flux (extensive) (mol/s)	Flux (intensive) (mol/(l*s))	Particle Flux (#/s)
+creation of cyclin	0.025	0.025	1.50554e+22
+default degradation of cyclin	0.00498979	0.00498979	3.00492e+21
+cdc2 kinase triggered degration of cyclin	0.0200102	0.0200102	1.20504e+22
+activation of cdc2 kinase	1.48435	1.48435	8.93897e+23
+deactivation of cdc2 kinase	1.48435	1.48435	8.93897e+23
+activation of cyclin protease	0.471671	0.471671	2.84047e+23
+deactivation of cyclin protease	0.471671	0.471671	2.84047e+23
+
+Jacobian (complete system)
+
+Rows:    Variables of the system, including dependent species
+Columns: Variables of the system, including dependent species
+	Cyclin	Active CDC-2 Kinase	Active Cyclin Protease	Inactive CDC-2 Kinase	Inactive Cyclin Protease
+Cyclin	-0.0115454	-0	-0.240366	-0	-0
+Active CDC-2 Kinase	1.48891	-0.032655	-0	0.0265967	-0
+Active Cyclin Protease	-0	0.994576	-0.321011	-0	0.0027909
+Inactive CDC-2 Kinase	-1.48891	0.032655	-0	-0.0265967	-0
+Inactive Cyclin Protease	-0	-0.994576	0.321011	-0	-0.0027909
+
+Eigenvalues	real	imaginary
+	0.23001	-0.603196
+	0.23001	0.603196
+	0	0
+	0	0
+	-0.854619	0
+
+Jacobian (reduced system)
+
+Rows:    Independent variables of the system
+Columns: Independent variables of the system
+	Cyclin	Active CDC-2 Kinase	Active Cyclin Protease
+Cyclin	-0.0115454	-0	-0.240366
+Active CDC-2 Kinase	1.48891	-0.0592516	-0
+Active Cyclin Protease	-0	0.994576	-0.323802
+
+Eigenvalues	real	imaginary
+	0.23001	-0.603196
+	0.23001	0.603196
+	-0.854619	0
+
+Stability Analysis of the Reduced System
+
+KINETIC STABILITY ANALYSIS
+The linear stability analysis based on the eigenvalues
+of the Jacobian matrix is only valid for steady states.
+
+Summary:
+This state is unstable,
+transient states in its vicinity have oscillatory components.
+
+Eigenvalue statistics:
+ Largest real part: 0.23001
+ Largest absolute imaginary part:  0.603196
+ The complex eigenvalues with the largest real part are:  0.23001 +|- 0.603196i
+ 1 are purely real
+ 0 are purely imaginary
+ 2 are complex
+ 0 are equal to zero
+ 2 have positive real part
+ 1 have negative real part
+ stiffness = 3.71557
+ time hierarchy = 0.287937
+
+Fold bifurcation test functions (standard, bifurcation discovery tool): 0.356163, 0.828680
+Hopf bifurcation test functions (standard, bifurcation discovery tool): -0.287333, 12.1815
+
+Oscillation indicator: 0.226259
+
+

@@ -1,0 +1,149 @@
+No steady state with given resolution was found!
+(below are the last unsuccessful trial values)
+
+Species	Concentration (mol/l)	Concentration Rate (mol/(l*min))	Particle Number	Particle Number Rate (1/min)	Transition Time (min)
+ubiquitinProtease1	0.11	-0.0916667	6.62435e+22	-5.5203e+22	1.2
+ubiquitinProtease2	0	0	0	0	-nan(ind)
+Wee1	0	0.227273	0	1.36867e+23	0
+Cdc25	0	0	0	0	-nan(ind)
+Cdc13_Cdc2	0	0.015	0	9.03321e+21	0
+FreeRum1	0.4	0.01875	2.40886e+23	1.12915e+22	4.26667
+Cig2_Cdc2	0	0.00175	0	1.05387e+21	0
+IntermediaryEnzyme	0	0	0	0	-nan(ind)
+Cdc13_P-Cdc2	0	0	0	0	-nan(ind)
+Cig2_Cdc2_Rum1	0	0	0	0	-nan(ind)
+Cdc13_Cdc2_Rum1	0	0	0	0	-nan(ind)
+Cdc13_P-Cdc2_Rum1	0	0	0	0	-nan(ind)
+S-phasePromotingFactor	0	nan	0	nan	nan
+M-phasePromotingFactor	0	nan	0	nan	nan
+BoundIntermediaryEnzyme	1	nan	6.02214e+23	nan	nan
+BoundUbiquitinProtease1	0.89	nan	5.35971e+23	nan	nan
+BoundUbiquitinProtease2	1	nan	6.02214e+23	nan	nan
+BoundWee1	1	nan	6.02214e+23	nan	nan
+BoundCdc25	1	nan	6.02214e+23	nan	nan
+TotalRum1	0.4	nan	2.40886e+23	nan	nan
+TotalCdc13	0	nan	0	nan	nan
+TotalCig2	0	nan	0	nan	nan
+
+Reaction	Flux (extensive) (mol/min)	Flux (intensive) (mol/(l*min))	Particle Flux (#/min)
+Cdc13_Cdc2 creation	0.015	0.015	9.03321e+21
+Cig2_Cdc2 creation	0.00175	0.00175	1.05387e+21
+Cdc2 phosphorylation	0	0	0
+binding of Rum1 with Cdc13_Cdc2	0	0	0
+binding of Rum1 with Cdc13_P-Cdc2	0	0	0
+Rum1 degradation in Rum1_Cdc13_Cdc2	0	0	0
+Rum1 degradation in solution	0.075	0.075	4.51661e+22
+Rum1 degradation in Rum1_Cdc13_P-Cdc2	0	0	0
+Rum1 degradation in Rum1_Cig2_Cdc2	0	0	0
+Cdc13 degradation in Cdc13_Cdc2	0	0	0
+Cdc13 degradation in Cdc13_P-Cdc2	0	0	0
+Cig2 degradation in Cig2_Cdc2	0	0	0
+Cdc13 degradation in Rum1_Cdc13_P-Cdc2	0	0	0
+Cdc13 degradation in Rum1_Cdc13_Cdc2	0	0	0
+Cig2 degradation in Rum1_Cig2_Cdc2	0	0	0
+Binding of Rum1 to Cig2_Cdc2	0	0	0
+UbE mediated degradation of Cdc13_Cdc2 in Rum1_Cdc13_Cdc2	0	0	0
+UbE mediated degradation of Cdc13_Cdc2 in Rum1_Cdc13_P-Cdc2	0	0	0
+Rum1 creation	0.09375	0.09375	5.64576e+22
+Rum1 degradation by SPF	0	0	0
+IE production & degradation	0	0	0
+UbE production & degradation	-0.0916667	-0.0916667	-5.5203e+22
+UbE2 production & degradation	0	0	0
+Wee1 production & degradation	0.227273	0.227273	1.36867e+23
+Cdc25 production & degradation	0	0	0
+
+Jacobian (complete system)
+
+Rows:    Variables of the system, including dependent species
+Columns: Variables of the system, including dependent species
+	Values[Mass]	FreeRum1	Cdc13_Cdc2	Cig2_Cdc2	Cdc13_P-Cdc2	Cdc13_Cdc2_Rum1	Cdc13_P-Cdc2_Rum1	Cig2_Cdc2_Rum1	IntermediaryEnzyme	Cdc25	Wee1	ubiquitinProtease2	ubiquitinProtease1
+Values[Mass]	0.00495	-0	0	0	0	0	0	0	0	0	0	0	-0
+FreeRum1	-0	-0.1875	-41.5885	-4.39713	-40.0794	0.184175	0.184175	0.1	0	0	0	0	-0
+Cdc13_Cdc2	-0	-0	-40.0692	0	0.025	0.2875	0	0	0	0	0	0	-0
+Cig2_Cdc2	-0	-0	0	-4.0375	0	0	0	0.2875	0	0	0	0	-0
+Cdc13_P-Cdc2	-0	-0	0.035	0	-40.0592	0	0.2875	0	0	0	0	0	-0
+Cdc13_Cdc2_Rum1	-0	-0	40	0	0	-0.371675	0	0	0	0	0	0	-0
+Cdc13_P-Cdc2_Rum1	-0	-0	0	0	40	0	-0.371675	0	0	0	0	0	-0
+Cig2_Cdc2_Rum1	-0	-0	0	4	0	0	0	-0.2875	0	0	0	0	-0
+IntermediaryEnzyme	-0	-0	0.39604	0	0.019802	0	0	0	-8.33333	0	0	0	-0
+Cdc25	-0	-0	0.909091	0	0.0454545	0	0	0	0	-2.45098	0	0	-0
+Wee1	-0	-0	0	0	0	0	0	0	0	0	-0.0206988	0	-0
+ubiquitinProtease2	-0	-0	0.952381	0	0.047619	0	0	0	0	0	0	-5.76923	-0
+ubiquitinProtease1	-0	-0	0	0	0	0	0	0	0.197778	0	0	0	-0.0694445
+
+Eigenvalues	real	imaginary
+	0.00495	0
+	-0.00249421	0
+	-0.0206988	0
+	-0.0694445	0
+	-0.0838177	0
+	-0.0842463	0
+	-0.1875	0
+	-2.45098	0
+	-4.32251	0
+	-5.76923	0
+	-8.33333	0
+	-40.322	0
+	-40.3816	0
+
+Jacobian (reduced system)
+
+Rows:    Independent variables of the system
+Columns: Independent variables of the system
+	Values[Mass]	FreeRum1	Cdc13_Cdc2	Cig2_Cdc2	Cdc13_P-Cdc2	Cdc13_Cdc2_Rum1	Cdc13_P-Cdc2_Rum1	Cig2_Cdc2_Rum1	IntermediaryEnzyme	Cdc25	Wee1	ubiquitinProtease2	ubiquitinProtease1
+Values[Mass]	0.00495	-0	0	0	0	0	0	0	0	0	0	0	-0
+FreeRum1	-0	-0.1875	-41.5885	-4.39713	-40.0794	0.184175	0.184175	0.1	0	0	0	0	-0
+Cdc13_Cdc2	-0	-0	-40.0692	0	0.025	0.2875	0	0	0	0	0	0	-0
+Cig2_Cdc2	-0	-0	0	-4.0375	0	0	0	0.2875	0	0	0	0	-0
+Cdc13_P-Cdc2	-0	-0	0.035	0	-40.0592	0	0.2875	0	0	0	0	0	-0
+Cdc13_Cdc2_Rum1	-0	-0	40	0	0	-0.371675	0	0	0	0	0	0	-0
+Cdc13_P-Cdc2_Rum1	-0	-0	0	0	40	0	-0.371675	0	0	0	0	0	-0
+Cig2_Cdc2_Rum1	-0	-0	0	4	0	0	0	-0.2875	0	0	0	0	-0
+IntermediaryEnzyme	-0	-0	0.39604	0	0.019802	0	0	0	-8.33333	0	0	0	-0
+Cdc25	-0	-0	0.909091	0	0.0454545	0	0	0	0	-2.45098	0	0	-0
+Wee1	-0	-0	0	0	0	0	0	0	0	0	-0.0206988	0	-0
+ubiquitinProtease2	-0	-0	0.952381	0	0.047619	0	0	0	0	0	0	-5.76923	-0
+ubiquitinProtease1	-0	-0	0	0	0	0	0	0	0.197778	0	0	0	-0.0694445
+
+Eigenvalues	real	imaginary
+	0.00495	0
+	-0.00249421	0
+	-0.0206988	0
+	-0.0694445	0
+	-0.0838177	0
+	-0.0842463	0
+	-0.1875	0
+	-2.45098	0
+	-4.32251	0
+	-5.76923	0
+	-8.33333	0
+	-40.322	0
+	-40.3816	0
+
+Stability Analysis of the Reduced System
+
+KINETIC STABILITY ANALYSIS
+The linear stability analysis based on the eigenvalues
+of the Jacobian matrix is only valid for steady states.
+
+Summary:
+This state is unstable.
+
+Eigenvalue statistics:
+ Largest real part: 0.00495
+ Largest absolute imaginary part:  0
+ 13 are purely real
+ 0 are purely imaginary
+ 0 are complex
+ 0 are equal to zero
+ 1 have positive real part
+ 12 have negative real part
+ stiffness = 16190.1
+ time hierarchy = 0.728663
+
+Fold bifurcation test functions (standard, bifurcation discovery tool): 1.94871e-05, 0.00110068
+Hopf bifurcation test functions (standard, bifurcation discovery tool): -0.358929, 1.94871e+21
+
+Oscillation indicator: -0.0148884
+
+

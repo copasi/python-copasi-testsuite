@@ -1,0 +1,136 @@
+A steady state with given resolution was found.
+
+Species	Concentration (nmol/l)	Concentration Rate (nmol/(h*l))	Particle Number	Particle Number Rate (1/h)	Transition Time (h)
+EmptySet	0	0	0	0	nan
+Clk-Cyc_cyt	0.775324	3.11351e-16	4.66911e+14	0.1875	0.823385
+Clk-Cyc_nuc	1.12464	0	6.77275e+14	0	2.46977
+Clk_cyt	1.23819	-3.11351e-16	7.45654e+14	-0.1875	0.962905
+Clk_mRNA	2.73593	-1.03784e-16	1.64762e+15	-0.0625	4.98951
+Per_cyt	1.0956	2.07567e-16	6.59787e+14	0.125	1.0998
+Per_mRNA	2.07538	-1.03784e-16	1.24982e+15	-0.0625	2.45263
+Per-Tim_cyt	0.778995	-5.18918e-17	4.69122e+14	-0.03125	0.922537
+Per-Tim_nuc	0.959599	-1.03784e-16	5.77884e+14	-0.0625	1.97878
+Tim_cyt	1.0956	-5.18918e-17	6.59787e+14	-0.03125	1.0998
+Tim_mRNA	2.07538	1.03784e-16	1.24982e+15	0.0625	2.45263
+Cyc_cyt	1	0	6.02214e+14	0	nan
+Dbt_cyt	1	0	6.02214e+14	0	nan
+
+Reaction	Flux (extensive) (nmol/h)	Flux (intensive) (nmol/(h*l))	Particle Flux (#/h)
+Per transcription	0.846187	nan	5.09586e+14
+non-specific Per mRNA degradation	0.0249046	nan	1.49979e+13
+Tim transcription	0.846187	nan	5.09586e+14
+non-specific Tim mRNA degradation	0.0249046	nan	1.49979e+13
+Clk transcription	0.548337	nan	3.30216e+14
+non-specific Clk mRNA degradation	0.0328312	nan	1.97714e+13
+Clk-Cyc nuclear import	0.455362	nan	2.74226e+14
+Clk-Cyc nuclear export	0.187162	nan	1.12711e+14
+Per-Tim nuclear export	0.233448	nan	1.40585e+14
+Per-Tim nuclear import	0.484946	nan	2.92041e+14
+Clk Cyc equilibrium	0.754468	0.754468	4.54351e+14
+Per Tim equilibrium	0.610958	0.610958	3.67927e+14
+Tim translation	0.996183	nan	5.99915e+14
+Clk translation	1.28589	nan	7.7438e+14
+Per translation	0.996183	nan	5.99915e+14
+non-specific Per_cyt degradation	0.0131472	nan	7.91745e+12
+non-specific Per-Tim_cyt degradation	0.00934794	nan	5.62946e+12
+non-specific Per-Tim_nuc degradation	0.0115152	nan	6.93461e+12
+non-specific Clk-Cyc_cyt degradation	0.00930388	nan	5.60293e+12
+non-specific Clk_cyt degradation	0.0148583	nan	8.94785e+12
+non-specific Clk-Cyc_nuc degradation	0.0134957	nan	8.1273e+12
+non-specific Tim_cyt degradation	0.0131472	nan	7.91745e+12
+Per mRNA degradation	0.821282	nan	4.94588e+14
+Dbt regulated Per_cyt degradation	0.372078	nan	2.24071e+14
+Tim mRNA degradation	0.821282	nan	4.94588e+14
+Tim_cyt degradation	0.372078	nan	2.24071e+14
+Per-Tim_cyt degradation	0.350112	nan	2.10842e+14
+Per-Tim_nuc degradation	0.239983	nan	1.44521e+14
+Clk mRNA degradation	0.515505	nan	3.10445e+14
+Clk_cyt degradation	0.516562	nan	3.11081e+14
+Clk-Cyc_cyt degradation	0.476964	nan	2.87234e+14
+Reaction37	0.254705	nan	1.53387e+14
+
+Jacobian (complete system)
+
+Rows:    Variables of the system, including dependent species
+Columns: Variables of the system, including dependent species
+	Clk-Cyc_cyt	Per-Tim_cyt	Per_cyt	Clk_cyt	Tim_cyt	Clk-Cyc_nuc	Per-Tim_nuc	Tim_mRNA	Clk_mRNA	Per_mRNA
+Clk-Cyc_cyt	-2.19139	-0	-0	1.63	-0	0.10652	-0	-0	-0	-0
+Per-Tim_cyt	-0	-2.00184	1.58862	-0	1.58862	-0	0.164398	-0	-0	-0
+Per_cyt	-0	1.45	-1.65305	-0	-1.58862	-0	-0	-0	-0	0.48
+Clk_cyt	1.63	-0	-0	-1.70002	-0	-0	-0	-0	0.47	-0
+Tim_cyt	-0	1.45	-1.58862	-0	-1.65305	-0	-0	0.48	-0	-0
+Clk-Cyc_nuc	0.423244	-0	-0	-0	-0	-0.152715	-0	-0	-0	-0
+Per-Tim_nuc	-0	0.448023	-0	-0	-0	-0	-0.219531	-0	-0	-0
+Tim_mRNA	-0	-0	-0	-0	-0	0.313319	-0.645196	-0.0619785	-0	-0
+Clk_mRNA	-0	-0	-0	-0	-0	-0.929601	0.252761	-0	-0.0205468	-0
+Per_mRNA	-0	-0	-0	-0	-0	0.313319	-0.645196	-0	-0	-0.0619785
+
+Eigenvalues	real	imaginary
+	0.0942502	-0.384218
+	0.0942502	0.384218
+	0.0365165	-0.298207
+	0.0365165	0.298207
+	-0.0619785	0
+	-0.0644251	0
+	-0.6241	0
+	-0.775741	0
+	-3.5942	0
+	-4.85719	0
+
+Jacobian (reduced system)
+
+Rows:    Independent variables of the system
+Columns: Independent variables of the system
+	Clk-Cyc_cyt	Per-Tim_cyt	Per_cyt	Clk_cyt	Tim_cyt	Clk-Cyc_nuc	Per-Tim_nuc	Tim_mRNA	Clk_mRNA	Per_mRNA
+Clk-Cyc_cyt	-2.19139	-0	-0	1.63	-0	0.10652	-0	-0	-0	-0
+Per-Tim_cyt	-0	-2.00184	1.58862	-0	1.58862	-0	0.164398	-0	-0	-0
+Per_cyt	-0	1.45	-1.65305	-0	-1.58862	-0	-0	-0	-0	0.48
+Clk_cyt	1.63	-0	-0	-1.70002	-0	-0	-0	-0	0.47	-0
+Tim_cyt	-0	1.45	-1.58862	-0	-1.65305	-0	-0	0.48	-0	-0
+Clk-Cyc_nuc	0.423244	-0	-0	-0	-0	-0.152715	-0	-0	-0	-0
+Per-Tim_nuc	-0	0.448023	-0	-0	-0	-0	-0.219531	-0	-0	-0
+Tim_mRNA	-0	-0	-0	-0	-0	0.313319	-0.645196	-0.0619785	-0	-0
+Clk_mRNA	-0	-0	-0	-0	-0	-0.929601	0.252761	-0	-0.0205468	-0
+Per_mRNA	-0	-0	-0	-0	-0	0.313319	-0.645196	-0	-0	-0.0619785
+
+Eigenvalues	real	imaginary
+	0.0942502	-0.384218
+	0.0942502	0.384218
+	0.0365165	-0.298207
+	0.0365165	0.298207
+	-0.0619785	0
+	-0.0644251	0
+	-0.6241	0
+	-0.775741	0
+	-3.5942	0
+	-4.85719	0
+
+Stability Analysis of the Reduced System
+
+KINETIC STABILITY ANALYSIS
+The linear stability analysis based on the eigenvalues
+of the Jacobian matrix is only valid for steady states.
+
+Summary:
+This state is unstable,
+transient states in its vicinity have oscillatory components.
+
+Eigenvalue statistics:
+ Largest real part: 0.0942502
+ Largest absolute imaginary part:  0.384218
+ The complex eigenvalues with the largest real part are:  0.0942502 +|- 0.384218i
+ 6 are purely real
+ 0 are purely imaginary
+ 4 are complex
+ 0 are equal to zero
+ 4 have positive real part
+ 6 have negative real part
+ stiffness = 133.013
+ time hierarchy = 0.161614
+
+Fold bifurcation test functions (standard, bifurcation discovery tool): 0.000476744, 0.0412062
+Hopf bifurcation test functions (standard, bifurcation discovery tool): 0.00179501, 3.05187e+07
+
+Oscillation indicator: 0.0918593
+
+
